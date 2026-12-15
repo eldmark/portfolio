@@ -4,6 +4,7 @@ import React from 'react';
 import { ALL_MOVES } from './lib/data';
 import { useBattleStore } from './useBattleStore';
 import type { Move } from './lib/types';
+import { moveDamage, requirementCoverage, suggestedLoadout, typeMatchups } from './lib/strategy';
 
 function typeClass(type: string) {
   return `type-${type.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`;
@@ -12,6 +13,7 @@ function typeClass(type: string) {
 export default function LoadoutScreen() {
   const setEquipped = useBattleStore((s) => s.setEquipped);
   const appendLog = useBattleStore((s) => s.appendLog);
+  const opponent = useBattleStore((s) => s.opponent);
 
   const [selected, setSelected] = React.useState<Move[]>([]);
 
@@ -23,6 +25,10 @@ export default function LoadoutScreen() {
     });
   }
 
+  const suggested = React.useMemo(() => suggestedLoadout(ALL_MOVES, opponent), [opponent]);
+  const coverage = requirementCoverage(selected, opponent);
+  const { strong, weak } = typeMatchups(opponent);
+
   function start() {
     setEquipped(selected);
     appendLog('Loadout selected. Reviewing interview guide…');
@@ -33,8 +39,12 @@ export default function LoadoutScreen() {
       <div className="loadout-main">
         <div className="loadout-header">
           <div>
-            <p className="eyebrow">Interview Battle</p>
             <h3>Select 4 moves</h3>
+            {opponent ? (
+              <p className="muted">
+                Against {opponent.name} for {opponent.role ?? 'this role'}
+              </p>
+            ) : null}
           </div>
           <div className="loadout-count">
             <span>{selected.length}</span>/4 selected
@@ -44,6 +54,7 @@ export default function LoadoutScreen() {
         <div className="loadout-move-grid">
           {ALL_MOVES.map((m) => {
             const isSelected = selected.some((s) => s.id === m.id);
+            const hit = moveDamage(m, opponent);
             return (
               <button
                 key={m.id}
@@ -57,6 +68,14 @@ export default function LoadoutScreen() {
                 </div>
                 <div className="move-card-meta">PP {m.pp}</div>
                 <div className="move-card-power">Power {m.power > 0 ? m.power : '—'}</div>
+                <div
+                  className={`move-card-hit ${hit.total >= 2 ? 'is-strong' : hit.total < 1 ? 'is-weak' : ''}`}
+                >
+                  <span>
+                    ×{hit.total} · {hit.damage} dmg
+                  </span>
+                  {hit.proof ? <span>Proves {hit.proof}</span> : null}
+                </div>
               </button>
             );
           })}
@@ -79,8 +98,7 @@ export default function LoadoutScreen() {
 
       <aside className="loadout-sidebar">
         <div className="sidebar-card">
-          <p className="eyebrow">Selected moveset</p>
-          <h4 className="selected-moveset-title">Ready for battle</h4>
+          <h4 className="selected-moveset-title">Selected moveset</h4>
           {selected.length === 0 ? (
             <p className="sidebar-empty">No moves selected yet.</p>
           ) : (
@@ -101,11 +119,28 @@ export default function LoadoutScreen() {
         </div>
 
         <div className="sidebar-card sidebar-card-soft">
-          <p className="eyebrow">Selection tip</p>
+          <h4>How to beat {opponent?.name ?? 'them'}</h4>
+          <ul className="strategy-list">
+            {coverage.map(({ requirement, moves }) => (
+              <li key={requirement} className={moves.length > 0 ? 'is-covered' : ''}>
+                <span>{requirement}</span>
+                <span className="strategy-state">
+                  {moves.length > 0 ? 'Covered' : 'Not covered'}
+                </span>
+              </li>
+            ))}
+          </ul>
           <p className="sidebar-tip">
-            Mix one strong damage move, one type advantage move, and a safer backup for longer
-            fights.
+            {strong.length ? `${strong.join(', ')} moves hit twice as hard. ` : ''}
+            {weak.length ? `${weak.join(', ')} barely land.` : ''}
           </p>
+          <button
+            className="secondary-button"
+            type="button"
+            onClick={() => setSelected(suggested.map((m) => ({ ...m })))}
+          >
+            Use the strongest four
+          </button>
         </div>
       </aside>
     </div>

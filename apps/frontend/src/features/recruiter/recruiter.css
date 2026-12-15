@@ -44,8 +44,7 @@
 .rp-mono {
   font-family: var(--font-mono);
   font-size: 0.74rem;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+  letter-spacing: 0.01em;
 }
 
 .rp-muted {
@@ -128,7 +127,9 @@
   letter-spacing: -0.025em;
   max-width: 14ch;
   margin: 0;
-  font-variation-settings: 'SOFT' 100, 'opsz' 144;
+  font-variation-settings:
+    'SOFT' 100,
+    'opsz' 144;
 }
 
 .rp-lede {
@@ -153,8 +154,7 @@
 .rp-facts dt {
   font-family: var(--font-mono);
   font-size: 0.72rem;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  letter-spacing: 0.01em;
   color: var(--rp-muted);
 }
 
@@ -188,7 +188,9 @@
   background: #ffc47f;
 }
 
-.rp-links a,.rp-archive-row h3 a,.rp-footer a {
+.rp-links a,
+.rp-archive-row h3 a,
+.rp-footer a {
   text-decoration: none;
   background-image: linear-gradient(currentColor, currentColor);
   background-size: 0% 1px;
@@ -197,7 +199,9 @@
   transition: background-size 0.3s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.rp-links a:hover,.rp-archive-row h3 a:hover,.rp-footer a:hover {
+.rp-links a:hover,
+.rp-archive-row h3 a:hover,
+.rp-footer a:hover {
   background-size: 100% 1px;
 }
 
@@ -310,9 +314,7 @@
 .rp-media-empty {
   display: grid;
   place-items: center;
-  background:
-    radial-gradient(circle at 30% 25%, rgba(255, 181, 94, 0.35), transparent 55%),
-    var(--color-night);
+  background: var(--color-night);
   color: var(--color-ice);
   font-family: var(--font-display);
   font-size: clamp(1.6rem, 3vw, 2.2rem);
@@ -383,8 +385,7 @@
 .rp-subhead {
   font-family: var(--font-mono);
   font-size: 0.74rem;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  letter-spacing: 0.01em;
   font-weight: 500;
   color: var(--rp-muted);
   margin: clamp(3rem, 6vw, 4rem) 0 0.6rem;
@@ -580,7 +581,9 @@
   height: 44px;
   border: 1px solid var(--rp-rule-strong);
   border-radius: 50%;
-  transition: background-color 160ms ease-out, border-color 160ms ease-out;
+  transition:
+    background-color 160ms ease-out,
+    border-color 160ms ease-out;
 }
 
 .rp-icon-link:hover {
@@ -617,7 +620,9 @@
   font-weight: 600;
   line-height: 1;
   letter-spacing: -0.02em;
-  font-variation-settings: 'SOFT' 100, 'opsz' 144;
+  font-variation-settings:
+    'SOFT' 100,
+    'opsz' 144;
 }
 
 .rp-impact span {
@@ -651,7 +656,9 @@
   font: inherit;
   text-align: left;
   cursor: pointer;
-  transition: transform 200ms cubic-bezier(0.2, 0, 0, 1), box-shadow 200ms ease-out;
+  transition:
+    transform 200ms cubic-bezier(0.2, 0, 0, 1),
+    box-shadow 200ms ease-out;
 }
 
 .rp-tracks-grid button:hover,
@@ -753,7 +760,9 @@
   font-weight: 600;
   line-height: 1;
   letter-spacing: -0.02em;
-  font-variation-settings: 'SOFT' 100, 'opsz' 144;
+  font-variation-settings:
+    'SOFT' 100,
+    'opsz' 144;
 }
 
 .rp-contact-band p {

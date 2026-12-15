@@ -29,6 +29,9 @@ type BattleState = {
   socraticCounter: number;
   teachingBadgeUnlocked: boolean;
   result: 'win' | 'loss' | null;
+  /** Answers given this battle, and how many proved a requirement. */
+  turns: number;
+  proofHits: number;
   setOpponent: (op: Opponent) => void;
   setEquipped: (moves: Move[]) => void;
   startBattle: () => void;
@@ -36,6 +39,8 @@ type BattleState = {
   appendLog: (entry: string) => void;
   applyDamageToOpponent: (d: number) => void;
   applyDamageToMarco: (d: number) => void;
+  recordTurn: (proofHit: boolean) => void;
+  endBattle: (result: 'win' | 'loss') => void;
   resetBattle: () => void;
 };
 
@@ -53,6 +58,8 @@ export const useBattleStore = create<BattleState>((set) => ({
   socraticCounter: 0,
   teachingBadgeUnlocked: false,
   result: null,
+  turns: 0,
+  proofHits: 0,
   setOpponent(op) {
     set({
       opponent: op,
@@ -67,6 +74,8 @@ export const useBattleStore = create<BattleState>((set) => ({
       socraticCounter: 0,
       teachingBadgeUnlocked: false,
       result: null,
+      turns: 0,
+      proofHits: 0,
       phase: 'loadout',
     });
   },
@@ -106,6 +115,12 @@ export const useBattleStore = create<BattleState>((set) => ({
       };
     });
   },
+  recordTurn(proofHit) {
+    set((s) => ({ turns: s.turns + 1, proofHits: s.proofHits + (proofHit ? 1 : 0) }));
+  },
+  endBattle(result) {
+    set((s) => (s.result ? {} : { result, phase: 'result' }));
+  },
   resetBattle() {
     set({
       phase: 'opponent_select',
@@ -121,6 +136,8 @@ export const useBattleStore = create<BattleState>((set) => ({
       socraticCounter: 0,
       teachingBadgeUnlocked: false,
       result: null,
+      turns: 0,
+      proofHits: 0,
     });
   },
 }));
