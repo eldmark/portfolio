@@ -122,6 +122,10 @@ export const OPPONENTS: Opponent[] = [
     level: 12,
     hp: 80,
     typeTag: 'JUNIOR',
+    role: 'Junior Full Stack Developer',
+    team: 'Product team',
+    brief:
+      'Ships features end to end with guidance. Wants working APIs, delivered projects and clear communication.',
     weaknesses: ['REST APIs', 'Project Delivery', 'Communication'],
     moves: [
       { id: 'q1', type: 'THEORY', power: 30 },
@@ -136,6 +140,10 @@ export const OPPONENTS: Opponent[] = [
     level: 28,
     hp: 140,
     typeTag: 'MID',
+    role: 'Backend Engineer',
+    team: 'Platform team',
+    brief:
+      'Owns services and their data. Wants solid database design, containerised deploys and system design.',
     weaknesses: ['Database Design', 'Docker', 'System Design'],
     followUp: true,
     moves: [
@@ -151,6 +159,10 @@ export const OPPONENTS: Opponent[] = [
     level: 52,
     hp: 200,
     typeTag: 'SENIOR',
+    role: 'Senior Software Engineer',
+    team: 'Architecture guild',
+    brief:
+      'Leads design reviews and mentors others. Wants algorithmic depth, architecture and teaching.',
     weaknesses: ['Algorithms', 'Architecture', 'Teaching'],
     socratic: true,
     moves: [

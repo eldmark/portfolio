@@ -7,11 +7,7 @@ import MoveGrid from './components/MoveGrid';
 import BattleLog from './components/BattleLog';
 import PokemonSprite from './components/PokemonSprite';
 import PlayerSprite from './components/PlayerSprite';
-import { EFFECTIVENESS } from './lib/data';
-
-function normalize(value: string) {
-  return value.toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
-}
+import { moveDamage } from './lib/strategy';
 
 export default function BattleScreen() {
   const opponent = useBattleStore((s) => s.opponent);
@@ -21,29 +17,35 @@ export default function BattleScreen() {
   const marcoMax = useBattleStore((s) => s.marcoMaxHp);
   const moves = useBattleStore((s) => s.equippedMoves);
   const log = useBattleStore((s) => s.log);
+  const turns = useBattleStore((s) => s.turns);
+  const proofHits = useBattleStore((s) => s.proofHits);
   const result = useBattleStore((s) => s.result);
   const appendLog = useBattleStore((s) => s.appendLog);
   const applyDamageToOpponent = useBattleStore((s) => s.applyDamageToOpponent);
   const applyDamageToMarco = useBattleStore((s) => s.applyDamageToMarco);
   const consumeMovePp = useBattleStore((s) => s.consumeMovePp);
+  const recordTurn = useBattleStore((s) => s.recordTurn);
+  const endBattle = useBattleStore((s) => s.endBattle);
   const resetBattle = useBattleStore((s) => s.resetBattle);
 
   const battleEnded = result !== null;
+  const ppLeft = moves.reduce((sum, move) => sum + move.pp, 0);
+  const damageLeft = moves.reduce(
+    (sum, move) => sum + moveDamage(move, opponent).damage * move.pp,
+    0,
+  );
+  const outOfReach = damageLeft < opponentHp;
 
   function onUse(idx: number) {
     if (battleEnded) return;
     const move = moves[idx];
-    if (!move) return;
+    if (!move || move.pp <= 0) return;
 
+    const { eff, proof, damage } = moveDamage(move, opponent);
     consumeMovePp(move.id);
-    const eff = (EFFECTIVENESS[opponent?.typeTag ?? 'JUNIOR'] || {})[move.type] ?? 1;
-    const weaknessMatch = (move.proofTags ?? []).some((tag) =>
-      (opponent?.weaknesses ?? []).some((weakness) => normalize(tag) === normalize(weakness)),
-    );
-    const proofMultiplier = weaknessMatch ? 2 : 1;
-    const damage = Math.max(1, Math.round((move.power * eff * proofMultiplier) / 12));
+    recordTurn(proof !== null);
     appendLog(
-      `Marco used ${move.name} — ${damage} dmg (x${eff}${weaknessMatch ? ' x2 proof match' : ''})`,
+      `Marco used ${move.name}: ${damage} dmg (×${eff}${proof ? `, ×2 proves ${proof}` : ''})`,
     );
     applyDamageToOpponent(damage);
 
@@ -56,6 +58,12 @@ export default function BattleScreen() {
       const oppDamage = Math.max(1, Math.round(Math.random() * 6 + 1));
       appendLog(`${opponent.name} hits Marco for ${oppDamage} dmg`);
       applyDamageToMarco(oppDamage);
+
+      const after = useBattleStore.getState();
+      if (!after.result && after.equippedMoves.every((m) => m.pp <= 0)) {
+        appendLog('Marco ran out of answers');
+        endBattle('loss');
+      }
     }, 600);
   }
 
@@ -68,9 +76,10 @@ export default function BattleScreen() {
               <div className="battle-actor-identity">
                 <PokemonSprite opponentId={opponent?.id ?? 'alex'} alt={opponent?.name} />
                 <div>
-                  <p className="eyebrow battle-actor-kicker">Interviewer</p>
                   <h3>{opponent?.name ?? 'Opponent'}</h3>
-                  <p className="battle-actor-subtitle">Lv. {opponent?.level ?? '??'}</p>
+                  <p className="battle-actor-subtitle">
+                    Lv. {opponent?.level ?? '??'} · {opponent?.role ?? 'Interviewer'}
+                  </p>
                 </div>
               </div>
               <div className="battle-actor-hp">
@@ -94,9 +103,8 @@ export default function BattleScreen() {
               <div className="battle-actor-identity">
                 <PlayerSprite alt="Marco" />
                 <div>
-                  <p className="eyebrow battle-actor-kicker">Candidate</p>
                   <h3>Marco</h3>
-                  <p className="battle-actor-subtitle">Portfolio challenger</p>
+                  <p className="battle-actor-subtitle">Candidate</p>
                 </div>
               </div>
               <div className="battle-actor-hp">
@@ -112,48 +120,39 @@ export default function BattleScreen() {
           </article>
         </div>
 
-        <div className="battle-status-row">
-          <div className="equipped-strip battle-equipped-strip">
-            <div className="equipped-strip-header">
-              <span className="eyebrow">Selected moveset</span>
-              <span className="equipped-strip-count">{moves.length}/4 ready</span>
-            </div>
-            <div className="equipped-chips">
-              {moves.map((move, index) => (
-                <div key={move.id} className="equipped-chip">
-                  <span className="equipped-chip-index">{index + 1}</span>
-                  <span className="equipped-chip-name">{move.name}</span>
-                  <span className="equipped-chip-meta">{move.type}</span>
-                </div>
-              ))}
-            </div>
+        <dl className="battle-scoreboard">
+          <div>
+            <dt>Turn</dt>
+            <dd>{turns}</dd>
           </div>
-
-          {result ? (
-            <div className={`battle-result-card battle-result-${result}`}>
-              <p className="eyebrow">Battle complete</p>
-              <h3>{result === 'win' ? 'You won the interview battle' : 'You lost the interview battle'}</h3>
-              <p>{result === 'win' ? 'The opponent hit 0% HP first.' : 'Marco hit 0% HP first.'}</p>
-              <div className="battle-result-actions">
-                <button className="primary-button" type="button" onClick={resetBattle}>
-                  Fight again
-                </button>
-                <button className="secondary-button" type="button" onClick={resetBattle}>
-                  Pick another interviewer
-                </button>
-              </div>
-            </div>
-          ) : null}
-        </div>
+          <div>
+            <dt>Proof hits</dt>
+            <dd>{proofHits}</dd>
+          </div>
+          <div>
+            <dt>PP left</dt>
+            <dd>{ppLeft}</dd>
+          </div>
+          <div className={outOfReach ? 'is-warning' : ''}>
+            <dt>Damage left</dt>
+            <dd>
+              {damageLeft} / {opponentHp} needed
+            </dd>
+          </div>
+        </dl>
       </section>
 
       <div className="battle-controls-grid">
         <div className="battle-actions-card">
           <div className="battle-actions-header">
-            <span className="eyebrow">Choose an attack</span>
-            <span className="battle-actions-hint">Battle ends automatically at 0% HP</span>
+            <h4>Choose an answer</h4>
+            <span className="battle-actions-hint">
+              {outOfReach
+                ? 'Not enough PP left to win. Spend it on the hardest hitters.'
+                : 'Proof matches deal double damage'}
+            </span>
           </div>
-          <MoveGrid moves={moves} onUse={onUse} disabled={battleEnded} />
+          <MoveGrid moves={moves} onUse={onUse} disabled={battleEnded} opponent={opponent} />
         </div>
         <div className="battle-log-card">
           <BattleLog entries={log} />

@@ -13,7 +13,15 @@ import {
   type ThemeContent,
 } from '@portfolio/shared';
 import type { Experience, Goal, Post, Project, RoomTheme, Skill, Trophy } from '@portfolio/shared';
-import { aboutProfile, aboutProfileEs, futureIdeas, futureIdeasEs, goalCategoriesEs, goalsEs, postsEs } from '@/lib/portfolio-fallback';
+import {
+  aboutProfile,
+  aboutProfileEs,
+  futureIdeas,
+  futureIdeasEs,
+  goalCategoriesEs,
+  goalsEs,
+  postsEs,
+} from '@/lib/portfolio-fallback';
 import { useLang, useTranslation, type Lang } from './index';
 
 const projectContent = new Map(portfolioProjects.map((project) => [project.slug, project]));
@@ -21,7 +29,9 @@ const projectContent = new Map(portfolioProjects.map((project) => [project.slug,
 // (the content sync does the same for trophies).
 const skillIdByName = new Map(portfolioSkills.map((skill) => [skill.name, skill.id]));
 const trophyIdByTitle = new Map(portfolioTrophies.map((trophy) => [trophy.title, trophy.id]));
-const experienceIdByRole = new Map(portfolioExperiences.map((item) => [`${item.company}|${item.role}`, item.id]));
+const experienceIdByRole = new Map(
+  portfolioExperiences.map((item) => [`${item.company}|${item.role}`, item.id]),
+);
 
 /** Spanish value when there is one, otherwise the English original. */
 function overlay<T extends object>(item: T, es: object | undefined, fields: readonly string[]): T {
@@ -30,7 +40,8 @@ function overlay<T extends object>(item: T, es: object | undefined, fields: read
   const next = { ...item } as Record<string, unknown>;
   for (const field of fields) {
     const value = source[field];
-    if (value !== undefined && value !== '' && !(Array.isArray(value) && value.length === 0)) next[field] = value;
+    if (value !== undefined && value !== '' && !(Array.isArray(value) && value.length === 0))
+      next[field] = value;
   }
   return next as T;
 }
@@ -42,7 +53,14 @@ export function localizer(lang: Lang) {
     lang,
     project<T extends Pick<Project, 'slug'>>(project: T): T {
       return spanish
-        ? overlay(project, projectsEs[project.slug], ['title', 'description', 'architecture', 'challenges', 'stackReasoning', 'highlight'])
+        ? overlay(project, projectsEs[project.slug], [
+            'title',
+            'description',
+            'architecture',
+            'challenges',
+            'stackReasoning',
+            'highlight',
+          ])
         : project;
     },
     /** Presentation extras kept in content.ts (year, highlight, rooms, gallery), localized. */
@@ -53,7 +71,10 @@ export function localizer(lang: Lang) {
       return {
         ...base,
         highlight: es?.highlight ?? base.highlight,
-        gallery: base.gallery?.map((item, index) => ({ ...item, alt: es?.gallery?.[index] ?? item.alt })),
+        gallery: base.gallery?.map((item, index) => ({
+          ...item,
+          alt: es?.gallery?.[index] ?? item.alt,
+        })),
       };
     },
     theme(theme: ThemeContent): ThemeContent {
@@ -61,14 +82,24 @@ export function localizer(lang: Lang) {
       const es = themesEs[theme.id];
       const next = overlay(theme, es, ['room', 'title', 'tagline']);
       const labels = es?.skills;
-      return labels ? { ...next, skills: theme.skills.map((line, index) => ({ ...line, label: labels[index]?.label ?? line.label })) } : next;
+      return labels
+        ? {
+            ...next,
+            skills: theme.skills.map((line, index) => ({
+              ...line,
+              label: labels[index]?.label ?? line.label,
+            })),
+          }
+        : next;
     },
     skill<T extends Pick<Skill, 'id' | 'name'>>(skill: T): T {
       const id = skillsEs[skill.id] ? skill.id : (skillIdByName.get(skill.name) ?? skill.id);
       return spanish ? overlay(skill, skillsEs[id], ['name', 'reasoning']) : skill;
     },
     trophy<T extends Pick<Trophy, 'id' | 'title'>>(trophy: T): T {
-      const id = trophiesEs[trophy.id] ? trophy.id : (trophyIdByTitle.get(trophy.title) ?? trophy.id);
+      const id = trophiesEs[trophy.id]
+        ? trophy.id
+        : (trophyIdByTitle.get(trophy.title) ?? trophy.id);
       return spanish ? overlay(trophy, trophiesEs[id], ['title', 'description']) : trophy;
     },
     experience<T extends Pick<Experience, 'id' | 'company' | 'role'>>(experience: T): T {
@@ -81,7 +112,9 @@ export function localizer(lang: Lang) {
     skillBook<T extends { id: string; title: string; reasoning: string }>(book: T): T {
       const id = skillsEs[book.id] ? book.id : (skillIdByName.get(book.title) ?? book.id);
       const es = spanish ? skillsEs[id] : undefined;
-      return es ? { ...book, title: es.name ?? book.title, reasoning: es.reasoning ?? book.reasoning } : book;
+      return es
+        ? { ...book, title: es.name ?? book.title, reasoning: es.reasoning ?? book.reasoning }
+        : book;
     },
     goal(goal: Goal): Goal {
       if (!spanish) return goal;
@@ -97,7 +130,9 @@ export function localizer(lang: Lang) {
     shortTitle(title: string) {
       return spanish
         ? title.replace(/^(Ingeniero|Analista) de (Software )?/, '')
-        : title.replace(/\s+(Software Engineer|Engineer|Analyst)$/, '').replace(/ (Software )?(Engineer|Analyst)$/, '');
+        : title
+            .replace(/\s+(Software Engineer|Engineer|Analyst)$/, '')
+            .replace(/ (Software )?(Engineer|Analyst)$/, '');
     },
   };
 }

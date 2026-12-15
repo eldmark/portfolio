@@ -5,6 +5,7 @@ import OpponentSelect from './OpponentSelect';
 import LoadoutScreen from './LoadoutScreen';
 import InterviewGuideScreen from './InterviewGuideScreen';
 import BattleScreen from './BattleScreen';
+import ResultScreen from './ResultScreen';
 import { useBattleStore } from './useBattleStore';
 
 export default function PokemonOverlayApp() {
@@ -15,9 +16,8 @@ export default function PokemonOverlayApp() {
       {phase === 'opponent_select' && <OpponentSelect />}
       {phase === 'loadout' && <LoadoutScreen />}
       {phase === 'guide' && <InterviewGuideScreen />}
-      {(phase === 'battle_intro' || phase === 'player_turn' || phase === 'result') && (
-        <BattleScreen />
-      )}
+      {(phase === 'battle_intro' || phase === 'player_turn') && <BattleScreen />}
+      {phase === 'result' && <ResultScreen />}
     </div>
   );
 }

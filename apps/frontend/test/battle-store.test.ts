@@ -11,7 +11,14 @@ const opponent: Opponent = {
   moves: [{ id: 'why-you', type: 'behavioural', power: 10 }],
 };
 
-const move: Move = { id: 'star-method', name: 'STAR Method', type: 'behavioural', power: 20, pp: 3, maxPp: 3 };
+const move: Move = {
+  id: 'star-method',
+  name: 'STAR Method',
+  type: 'behavioural',
+  power: 20,
+  pp: 3,
+  maxPp: 3,
+};
 
 function reset() {
   useBattleStore.getState().resetBattle();
@@ -106,4 +113,28 @@ test('resetBattle returns to opponent_select and clears state', () => {
   assert.equal(state.opponent, null);
   assert.deepEqual(state.log, []);
   assert.equal(state.result, null);
+});
+
+test('recordTurn counts answers and proof hits, and reset clears them', () => {
+  reset();
+  useBattleStore.getState().setOpponent(opponent);
+  useBattleStore.getState().recordTurn(true);
+  useBattleStore.getState().recordTurn(false);
+  assert.equal(useBattleStore.getState().turns, 2);
+  assert.equal(useBattleStore.getState().proofHits, 1);
+
+  reset();
+  assert.equal(useBattleStore.getState().turns, 0);
+  assert.equal(useBattleStore.getState().proofHits, 0);
+});
+
+test('endBattle sets the result once and never overrides it', () => {
+  reset();
+  useBattleStore.getState().setOpponent(opponent);
+  useBattleStore.getState().endBattle('loss');
+  assert.equal(useBattleStore.getState().result, 'loss');
+  assert.equal(useBattleStore.getState().phase, 'result');
+
+  useBattleStore.getState().endBattle('win');
+  assert.equal(useBattleStore.getState().result, 'loss');
 });

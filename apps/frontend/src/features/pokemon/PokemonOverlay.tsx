@@ -18,10 +18,7 @@ export default function PokemonOverlay() {
   return (
     <div className="overlay-panel overlay-panel-wide pokemon-overlay-panel">
       <header className="overlay-header">
-        <div>
-          <p className="eyebrow">Interview Battle</p>
-          <h2>Interview Battle</h2>
-        </div>
+        <h2>Interview battle</h2>
         <button
           aria-label="Close overlay"
           className="icon-button"

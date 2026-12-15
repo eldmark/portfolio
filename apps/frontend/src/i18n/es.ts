@@ -16,7 +16,6 @@ export const es: Messages = {
   entry: {
     menuLabel: 'Menú de entrada del portafolio',
     title: 'El cuarto de desarrollo de {{name}}',
-    eyebrow: 'Portafolio de desarrollador Full Stack',
     intro:
       'Bienvenido a un pedacito de mi cabeza. Explora el cuarto para ver mi trabajo, mis habilidades y mi experiencia. También puedes usar el modo reclutador para ver una versión más breve del portafolio.',
     enter: 'Entrar al cuarto',
@@ -26,16 +25,13 @@ export const es: Messages = {
     portrait: 'Retrato de {{name}}',
   },
   consent: {
-    eyebrow: 'Términos y privacidad',
     title: '¿Puedo contar tu visita?',
-    copy:
-      'Con tu permiso, el portafolio registra un uso anónimo: un ID de sesión aleatorio, si usaste el modo reclutador, el tipo de dispositivo, qué secciones abriste y cuánto tiempo te quedaste. Sin anuncios y sin rastreadores de terceros. Si lo rechazas, el portafolio funciona igual.',
+    copy: 'Con tu permiso, el portafolio registra un uso anónimo: un ID de sesión aleatorio, si usaste el modo reclutador, el tipo de dispositivo, qué secciones abriste y cuánto tiempo te quedaste. Sin anuncios y sin rastreadores de terceros. Si lo rechazas, el portafolio funciona igual.',
     readLegal: 'Leer el aviso de privacidad y los términos de uso',
     accept: 'Aceptar y continuar',
     decline: 'Continuar sin analítica',
   },
   nameTag: {
-    welcome: 'Bienvenido',
     title: '¿Cómo te llamamos?',
     body: 'Este nombre aparece como una etiqueta sobre tu personaje.',
     placeholder: 'Tu nombre',
@@ -225,7 +221,8 @@ export const es: Messages = {
     message: 'Mensaje',
     send: 'Enviar mensaje',
     sending: 'Enviando…',
-    resendDown: 'Resend no está disponible en este momento. Puedes escribirme directamente a {{email}}.',
+    resendDown:
+      'Resend no está disponible en este momento. Puedes escribirme directamente a {{email}}.',
     success: '¡Mensaje enviado! Te respondo pronto.',
     errorWithDirect: '{{error}} Puedes escribirme directamente a {{email}}.',
     failed: 'No se pudo enviar el mensaje. Puedes escribirme directamente a {{email}}.',
@@ -288,7 +285,10 @@ export const es: Messages = {
     projectsCount_other: '{{count}} proyectos',
     impact: 'Resultados',
     impactItems: {
-      agrofarm: { value: '95.43%', label: 'de F1 macro clasificando enfermedades de hoja de maíz (NASA Space Apps)' },
+      agrofarm: {
+        value: '95.43%',
+        label: 'de F1 macro clasificando enfermedades de hoja de maíz (NASA Space Apps)',
+      },
       violethat: { value: '−83%', label: 'de ciclos de CPU en un raycaster para Game Boy Advance' },
       galaxy: { value: '12.47 ms', label: 'por cuadro en un renderizador por CPU hecho en Rust' },
       bodega: { value: '3 → 0', label: 'vulnerabilidades graves en un e-commerce en producción' },
@@ -346,8 +346,7 @@ export const es: Messages = {
       contact:
         'Si me escribes por el buzón, tu nombre, correo y mensaje se guardan en la base de datos del portafolio y llegan a mi bandeja a través de Resend, un servicio de envío de correo. Los uso solo para responderte.',
       logsH: 'Registros de seguridad',
-      logs:
-        'Para frenar abusos, la API cuenta las solicitudes por dirección IP en memoria hasta por una hora; esos contadores nunca se escriben en disco. El servidor de alojamiento puede guardar registros de acceso estándar (dirección IP, hora, página) por seguridad y para resolver problemas. No se usan para analítica.',
+      logs: 'Para frenar abusos, la API cuenta las solicitudes por dirección IP en memoria hasta por una hora; esos contadores nunca se escriben en disco. El servidor de alojamiento puede guardar registros de acceso estándar (dirección IP, hora, página) por seguridad y para resolver problemas. No se usan para analítica.',
       choicesH: 'Tus opciones',
       choices:
         'Puedes retirar tu consentimiento en cualquier momento desde el pie de la página principal; también borra el ID de sesión de tu navegador. Para borrar un mensaje que enviaste, escríbeme desde el correo con el que escribiste y lo elimino.',
@@ -362,7 +361,8 @@ export const es: Messages = {
       t3: 'No uses el formulario de contacto para spam ni publicidad.',
       t4: 'Los nombres y logos de terceros (NASA Space Apps, AWS, Universidad del Valle de Guatemala, el equipo Quetzpaciales y otros) pertenecen a sus dueños. Mencionarlos describe mi participación y no implica que me respalden.',
       t5: 'El sitio se ofrece tal cual. Los enlaces a sitios externos y las demos en vivo están fuera de mi control y pueden cambiar o desaparecer.',
-      outro: 'Si estos términos o el aviso de privacidad cambian, la fecha de abajo también cambia.',
+      outro:
+        'Si estos términos o el aviso de privacidad cambian, la fecha de abajo también cambia.',
     },
   },
 };

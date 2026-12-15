@@ -16,7 +16,6 @@ export const en = {
   entry: {
     menuLabel: 'Portfolio entry menu',
     title: '{{name}}’s Developer Room',
-    eyebrow: 'Full-Stack Developer Portfolio',
     intro:
       'Welcome to a little part of my head. Explore the room to see my work, skills, and experience. You can also use Recruiter Mode to view a more concise version of the portfolio.',
     enter: 'Enter Room',
@@ -26,16 +25,13 @@ export const en = {
     portrait: '{{name}} portrait',
   },
   consent: {
-    eyebrow: 'Terms & privacy',
     title: 'Can I count your visit?',
-    copy:
-      'With your permission the portfolio records anonymous usage: a random session ID, whether you used Recruiter Mode, your device type, which sections you opened and how long you stayed. No ads, no third-party trackers. Declining changes nothing in how the portfolio works.',
+    copy: 'With your permission the portfolio records anonymous usage: a random session ID, whether you used Recruiter Mode, your device type, which sections you opened and how long you stayed. No ads, no third-party trackers. Declining changes nothing in how the portfolio works.',
     readLegal: 'Read the privacy notice and terms of use',
     accept: 'Accept and continue',
     decline: 'Continue without analytics',
   },
   nameTag: {
-    welcome: 'Welcome',
     title: 'What should we call you?',
     body: 'This name appears as a tag above your character.',
     placeholder: 'Your name',
@@ -288,7 +284,10 @@ export const en = {
     projectsCount_other: '{{count}} projects',
     impact: 'Results',
     impactItems: {
-      agrofarm: { value: '95.43%', label: 'macro F1 classifying maize-leaf disease (NASA Space Apps)' },
+      agrofarm: {
+        value: '95.43%',
+        label: 'macro F1 classifying maize-leaf disease (NASA Space Apps)',
+      },
       violethat: { value: '−83%', label: 'CPU cycles in a Game Boy Advance raycaster' },
       galaxy: { value: '12.47 ms', label: 'per frame in a CPU renderer written in Rust' },
       bodega: { value: '3 → 0', label: 'high-severity vulnerabilities in a live e-commerce' },
@@ -329,7 +328,8 @@ export const en = {
     termsTitle: 'Terms of use',
     updated: 'Last updated {{date}}',
     privacy: {
-      intro: 'This is the personal portfolio of {{name}}, who is responsible for the data described here. Questions or requests: <mail>{{email}}</mail>.',
+      intro:
+        'This is the personal portfolio of {{name}}, who is responsible for the data described here. Questions or requests: <mail>{{email}}</mail>.',
       analyticsH: 'Analytics, only if you accept',
       analyticsLead: 'If you accept analytics, the portfolio records:',
       a1: 'a random session ID created in your browser, not linked to your name or to any account;',
@@ -345,8 +345,7 @@ export const en = {
       contact:
         'If you write through the mailbox, your name, email and message are stored in the portfolio database and delivered to my inbox through Resend, an email delivery service. I use them only to reply.',
       logsH: 'Security logs',
-      logs:
-        'To stop abuse, the API counts requests per IP address in memory for up to an hour; these counters are never written to disk. The hosting server may keep standard access logs (IP address, time, page) for security and troubleshooting. They are not used for analytics.',
+      logs: 'To stop abuse, the API counts requests per IP address in memory for up to an hour; these counters are never written to disk. The hosting server may keep standard access logs (IP address, time, page) for security and troubleshooting. They are not used for analytics.',
       choicesH: 'Your choices',
       choices:
         'You can withdraw consent at any time from the footer of the home page; it also deletes the session ID from your browser. To delete a message you sent, email me from the address you wrote from and I will remove it.',

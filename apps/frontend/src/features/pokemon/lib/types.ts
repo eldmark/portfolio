@@ -31,4 +31,8 @@ export type Opponent = {
   followUp?: boolean;
   socratic?: boolean;
   weaknesses?: string[];
+  /** The opening this interviewer hires for, shown as a job posting. */
+  role?: string;
+  team?: string;
+  brief?: string;
 };

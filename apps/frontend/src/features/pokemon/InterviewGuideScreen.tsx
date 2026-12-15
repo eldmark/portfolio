@@ -2,57 +2,49 @@
 
 import React from 'react';
 import { useBattleStore } from './useBattleStore';
-
-function normalise(text: string) {
-  return text.toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
-}
+import { moveDamage, requirementCoverage } from './lib/strategy';
 
 export default function InterviewGuideScreen() {
   const opponent = useBattleStore((s) => s.opponent);
   const moves = useBattleStore((s) => s.equippedMoves);
   const startBattle = useBattleStore((s) => s.startBattle);
 
-  const weaknesses = opponent?.weaknesses ?? ['REST APIs', 'Project delivery', 'Team fit'];
-
-  const matchedMoves = weaknesses.map((weakness) => {
-    const weaknessKey = normalise(weakness);
-    return {
-      weakness,
-      matches: moves.filter((move) =>
-        (move.proofTags ?? []).some((tag) => normalise(tag) === weaknessKey),
-      ),
-    };
-  });
+  const matchedMoves = requirementCoverage(moves, opponent).map(
+    ({ requirement, moves: matches }) => ({
+      weakness: requirement,
+      matches,
+    }),
+  );
+  const opener = [...moves].sort(
+    (a, b) => moveDamage(b, opponent).damage - moveDamage(a, opponent).damage,
+  )[0];
 
   return (
     <div className="guide-layout">
       <section className="guide-hero-card">
-        <p className="eyebrow">Interview Guide</p>
-        <h3>Prep notes before the battle</h3>
+        <h3>Prep notes for {opponent?.role ?? 'the interview'}</h3>
         <p className="guide-copy">
-          Think of this as the LinkedIn-style proof post for the interviewer. If they ask about a
-          weakness you can answer with a real project, your attack deals double damage.
+          Damage is power × type matchup × 2 when the project proves a requirement. Run out of PP
+          before their HP hits zero and the interview is over.
         </p>
 
-        <div className="guide-post-card">
-          <p className="guide-post-kicker">Pinned prep post</p>
-          <p className="guide-post-title">
-            “If the interviewer asks for REST APIs, answer with the project that actually shipped
-            one.”
-          </p>
-          <p className="guide-post-body">
-            That is the rule here: matching evidence beats vague claims. Use your selected moves as
-            proof points, then punish the weak spot when the answer aligns.
-          </p>
-        </div>
+        {opener ? (
+          <div className="guide-post-card">
+            <p className="guide-post-title">Open with {opener.name}</p>
+            <p className="guide-post-body">
+              It hits for {moveDamage(opener, opponent).damage} per answer, the most in your moveset
+              {moveDamage(opener, opponent).proof
+                ? `, because it proves ${moveDamage(opener, opponent).proof}`
+                : ''}
+              .
+            </p>
+          </div>
+        ) : null}
       </section>
 
       <section className="guide-panel-card">
         <div className="guide-panel-header">
-          <div>
-            <p className="eyebrow">Weakness map</p>
-            <h4>{opponent?.name ?? 'Interview focus areas'}</h4>
-          </div>
+          <h4>What {opponent?.name ?? 'they'} will ask about</h4>
           <span className="guide-badge">{moves.length} proof points ready</span>
         </div>
 
@@ -86,9 +78,7 @@ export default function InterviewGuideScreen() {
           <button className="primary-button" type="button" onClick={startBattle}>
             Start battle
           </button>
-          <p className="guide-hint">
-            Exact proof-tag matches multiply damage by 2.
-          </p>
+          <p className="guide-hint">Exact proof-tag matches multiply damage by 2.</p>
         </div>
       </section>
     </div>

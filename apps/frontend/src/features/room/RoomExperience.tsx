@@ -70,7 +70,10 @@ function VinylMusicPlayer() {
   }
 
   return (
-    <aside className={`vinyl-player vinyl-player-entry ${muted ? 'is-paused' : ''}`.trim()} aria-label={t('player.label')}>
+    <aside
+      className={`vinyl-player vinyl-player-entry ${muted ? 'is-paused' : ''}`.trim()}
+      aria-label={t('player.label')}
+    >
       <button
         aria-label={muted ? t('player.play') : t('player.pause')}
         className="vinyl-record"
@@ -87,7 +90,11 @@ function VinylMusicPlayer() {
         <button aria-label={t('player.previous')} onClick={() => changeTrack(-1)} type="button">
           <SkipBack size={17} />
         </button>
-        <button aria-label={muted ? t('player.play') : t('player.pause')} onClick={() => setMuted(!muted)} type="button">
+        <button
+          aria-label={muted ? t('player.play') : t('player.pause')}
+          onClick={() => setMuted(!muted)}
+          type="button"
+        >
           {muted ? <Play size={17} /> : <Pause size={17} />}
         </button>
         <button aria-label={t('player.next')} onClick={() => changeTrack(1)} type="button">
@@ -149,7 +156,6 @@ function NameTagModal() {
         className="terms-modal"
         role="dialog"
       >
-        <p className="eyebrow">{t('nameTag.welcome')}</p>
         <h2 id="name-modal-title">{t('nameTag.title')}</h2>
         <p>{t('nameTag.body')}</p>
         <input
@@ -159,10 +165,18 @@ function NameTagModal() {
           value={value}
         />
         <div className="terms-modal-actions">
-          <button className="primary-button" onClick={() => setName(value || t('nameTag.visitor'))} type="button">
+          <button
+            className="primary-button"
+            onClick={() => setName(value || t('nameTag.visitor'))}
+            type="button"
+          >
             {t('nameTag.continue')}
           </button>
-          <button className="secondary-button" onClick={() => setName(t('nameTag.visitor'))} type="button">
+          <button
+            className="secondary-button"
+            onClick={() => setName(t('nameTag.visitor'))}
+            type="button"
+          >
             {t('nameTag.skip')}
           </button>
         </div>
@@ -198,18 +212,28 @@ function EntryScreen() {
 
   return (
     <>
-      <section className={`entry-screen ${termsAccepted ? '' : 'is-locked'}`} aria-label={t('entry.menuLabel')}>
+      <section
+        className={`entry-screen ${termsAccepted ? '' : 'is-locked'}`}
+        aria-label={t('entry.menuLabel')}
+      >
         <div className="entry-hero">
           <div className="entry-copy">
             <h1>{t('entry.title', { name: aboutProfile.name })}</h1>
-            <p className="eyebrow">{t('entry.eyebrow')}</p>
             <p>{t('entry.intro')}</p>
             <div className="entry-actions">
-              <button className="primary-button" onClick={() => enterPortfolio(false)} type="button">
+              <button
+                className="primary-button"
+                onClick={() => enterPortfolio(false)}
+                type="button"
+              >
                 <Map size={18} />
                 {t('entry.enter')}
               </button>
-              <button className="secondary-button" onClick={() => navigate('/recruiter')} type="button">
+              <button
+                className="secondary-button"
+                onClick={() => navigate('/recruiter')}
+                type="button"
+              >
                 <Laptop size={18} />
                 {t('entry.recruiter')}
               </button>
@@ -232,7 +256,10 @@ function EntryScreen() {
             </div>
             <VinylMusicPlayer />
           </div>
-          <figure className="entry-portrait" aria-label={t('entry.portrait', { name: aboutProfile.name })}>
+          <figure
+            className="entry-portrait"
+            aria-label={t('entry.portrait', { name: aboutProfile.name })}
+          >
             <img
               alt={t('entry.portrait', { name: aboutProfile.name })}
               decoding="async"
@@ -257,7 +284,6 @@ function EntryScreen() {
             className="terms-modal"
             role="dialog"
           >
-            <p className="eyebrow">{t('consent.eyebrow')}</p>
             <h2 id="terms-modal-title">{t('consent.title')}</h2>
             <p id="terms-modal-copy">{t('consent.copy')}</p>
             {showLegal ? (
@@ -270,10 +296,18 @@ function EntryScreen() {
               </button>
             )}
             <div className="terms-modal-actions">
-              <button className="primary-button" onClick={() => setConsent('accepted')} type="button">
+              <button
+                className="primary-button"
+                onClick={() => setConsent('accepted')}
+                type="button"
+              >
                 {t('consent.accept')}
               </button>
-              <button className="secondary-button" onClick={() => setConsent('declined')} type="button">
+              <button
+                className="secondary-button"
+                onClick={() => setConsent('declined')}
+                type="button"
+              >
                 {t('consent.decline')}
               </button>
             </div>
@@ -332,7 +366,9 @@ function TutorialMascot({
 
   if (tutorialSeen) return null;
 
-  const touch = typeof window !== 'undefined' && window.matchMedia('(hover: none) and (pointer: coarse)').matches;
+  const touch =
+    typeof window !== 'undefined' &&
+    window.matchMedia('(hover: none) and (pointer: coarse)').matches;
   const action = touch ? t('tutorial.actionTouch') : t('tutorial.actionKey');
   const tutorialText = !hasMoved
     ? touch
@@ -449,7 +485,8 @@ export default function RoomExperience() {
   const [intro, setIntro] = useState(false);
   useEffect(() => {
     if (!enteredRoom) return;
-    if (!recruiterMode && !usePortfolioStore.getState().activeOverlay && shouldPlayIntro()) setIntro(true);
+    if (!recruiterMode && !usePortfolioStore.getState().activeOverlay && shouldPlayIntro())
+      setIntro(true);
     // only the moment of entering matters
   }, [enteredRoom]);
   const [hasMoved, setHasMoved] = useState(false);
@@ -496,8 +533,7 @@ export default function RoomExperience() {
     if (isDoor(nearestObject)) {
       if (nearestObject.picker) setOverlay('rooms');
       else setRoom(nearestObject.targetRoom);
-    }
-    else setOverlay(nearestObject.overlay);
+    } else setOverlay(nearestObject.overlay);
   }, [activeOverlay, nearestObject, setOverlay, setRoom]);
 
   useEffect(() => {
@@ -579,9 +615,20 @@ export default function RoomExperience() {
               nearestHint={nearestObject ? localized.worldHint(nearestObject) : null}
             />
           )}
-          {closeUp ? null : <MobileControls label={activeOverlay ? null : nearestObject ? localized.worldLabel(nearestObject) : null} onInteract={interact} />}
           {closeUp ? null : (
-            <button className="floating-contact" onClick={() => setOverlay('mailbox')} type="button">
+            <MobileControls
+              label={
+                activeOverlay ? null : nearestObject ? localized.worldLabel(nearestObject) : null
+              }
+              onInteract={interact}
+            />
+          )}
+          {closeUp ? null : (
+            <button
+              className="floating-contact"
+              onClick={() => setOverlay('mailbox')}
+              type="button"
+            >
               <Mail size={18} />
               {t('hud.contact')}
             </button>

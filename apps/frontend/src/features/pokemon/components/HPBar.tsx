@@ -16,11 +16,7 @@ export default function HPBar({ value, max }: { value: number; max: number }) {
       aria-valuemax={100}
       style={{ '--hp-color': color } as React.CSSProperties}
     >
-      <m.div
-        className="hp-fill"
-        animate={{ width: `${pct}%` }}
-        transition={{ duration: 0.5 }}
-      />
+      <m.div className="hp-fill" animate={{ width: `${pct}%` }} transition={{ duration: 0.5 }} />
     </div>
   );
 }

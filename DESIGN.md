@@ -42,7 +42,7 @@ UI chrome (the old terracotta sunset gradient is retired). Shadows only on float
 | --- | --- | --- |
 | Display | **Fraunces** (Google, variable `opsz`, `SOFT` 100, weight 560–620) | Soft serif = cozy; tight tracking `-0.02em` keeps it modern. |
 | Body / UI | **Instrument Sans** 400/500/600 | Narrow grotesk, reads modern without being Inter. |
-| Labels / data | **JetBrains Mono** 400/500, uppercase, `0.08em` tracking, 0.72rem | Eyebrows, dates, stack lists. |
+| Labels / data | **JetBrains Mono** 400/500, sentence case, `0.01em` tracking, 0.72rem | Dates, stack lists, meta. No eyebrows. |
 
 Scale: display `clamp(2.6rem, 6vw, 4.6rem)` / 1.0, h2 `clamp(1.7rem, 3vw, 2.4rem)` / 1.1,
 body 1.0625rem / 1.65, small 0.875rem.
